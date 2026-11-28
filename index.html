@@ -5,18 +5,47 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
   <title>DVNPRT | Analyst &amp; Coder</title>
   <meta name="description" content="Daryn Connar (DVNPRT) — Analyst &amp; Coder.">
+  <meta name="author" content="Daryn Connar">
+  <link rel="canonical" href="https://dvnprt.co/">
   <meta property="og:title" content="DVNPRT | Analyst &amp; Coder">
   <meta property="og:description" content="I'm sharpening my skills in code and data analysis, one project at a time.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:url" content="https://dvnprt.co/">
+  <meta property="og:site_name" content="DVNPRT">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://dvnprt.co/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DVNPRT — Daryn Connar, Analyst &amp; Coder">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@dvnprtco">
+  <meta name="twitter:image:alt" content="DVNPRT — Daryn Connar, Analyst &amp; Coder">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1720" media="(prefers-color-scheme: dark)">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Daryn Connar",
+    "alternateName": "DVNPRT",
+    "jobTitle": "Analyst & Coder",
+    "url": "https://dvnprt.co/",
+    "image": "https://dvnprt.co/og-image.png",
+    "sameAs": [
+      "https://www.linkedin.com/in/darynconnar",
+      "https://github.com/dvnprt",
+      "https://x.com/dvnprtco",
+      "https://www.codecademy.com/profiles/dvnprt"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -61,6 +90,7 @@
       background: var(--bg);
       color: var(--fg);
       font-family: "Aptos Mono", "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size-adjust: from-font;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -80,6 +110,7 @@
     h1 {
       font-family: "Barlow Condensed", "Arial Narrow", Impact, sans-serif;
       font-size: clamp(4.5rem, min(30vw, 38dvh), 22rem);
+      font-size-adjust: cap-height from-font;
       font-weight: 800;
       letter-spacing: 0.01em;
       line-height: 1;
@@ -130,6 +161,12 @@
       margin: 28px auto;
     }
 
+    @media (forced-colors: active) {
+      .rule {
+        background-color: CanvasText;
+      }
+    }
+
     .bio {
       color: var(--muted);
       font-size: clamp(1rem, 3.6vw, 1.15rem);
@@ -155,7 +192,10 @@
       width: 48px;
       height: 48px;
       border-radius: 8px;
-      transition: color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+      /* Identity values keep the stacking context stable when hover and press apply them */
+      translate: 0 0;
+      scale: 1;
+      transition: color 0.2s ease, filter 0.2s ease;
     }
 
     nav a svg {
@@ -167,14 +207,12 @@
     @media (hover: hover) {
       nav a:hover {
         color: var(--accent);
-        transform: translateY(-2px);
         filter: drop-shadow(0 0 8px var(--accent));
       }
     }
 
     nav a:focus-visible {
       color: var(--accent);
-      transform: translateY(-2px);
       filter: drop-shadow(0 0 8px var(--accent));
       outline: 2px solid var(--accent);
       outline-offset: 4px;
@@ -213,8 +251,22 @@
         animation: none;
       }
 
+      nav a {
+        transition-property: color, translate, scale, filter;
+      }
+
+      @media (hover: hover) {
+        nav a:hover {
+          translate: 0 -2px;
+        }
+      }
+
+      nav a:focus-visible {
+        translate: 0 -2px;
+      }
+
       nav a:active {
-        transform: scale(0.96);
+        scale: 0.96;
       }
     }
 
@@ -227,27 +279,18 @@
     @keyframes rise-in {
       from {
         opacity: 0;
-        transform: translateY(8px);
+        translate: 0 8px;
       }
     }
 
     @keyframes expand-in {
       from {
         opacity: 0;
-        transform: scaleX(0);
+        scale: 0 1;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      nav a,
-      nav a:hover,
-      nav a:focus-visible {
-        transition: none;
-        transform: none;
-      }
-    }
-
-    @media (max-height: 520px) {
+    @media (max-height: 32.5em) {
       .rule {
         margin: 16px auto;
       }
